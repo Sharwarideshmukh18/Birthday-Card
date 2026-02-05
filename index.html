@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Card</title>
+
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background-color: #f5f1ec;
+    }
+
+    /* Full screen card */
+    .card {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: url('card3.png') no-repeat center;
+      background-size: contain;
+    }
+
+    /* LEFTMOST text */
+    .left-text {
+      position: absolute;
+      top: 6%;
+      left: 1%;
+      width: 28%;
+      color: maroon;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    /* RIGHTMOST text */
+    .right-text {
+      position: absolute;
+      top: 6%;
+      right: -9%;
+      width: 28%;
+      color: maroon;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    /* BUTTON CONTAINER */
+    .button-stack {
+      position: absolute;
+      bottom: 5%;
+      right: 5%;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: maroon;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn.secondary {
+      background-color: #8b2c2c;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* MODAL OVERLAY */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal img,
+    .modal video {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .left-text {
+        position: static;
+        width: 90%;
+        margin: 20px auto;
+        font-size: 15px;
+      }
+
+      .card {
+        background-size: contain;
+      }
+
+      .button-stack {
+        position: static;
+        justify-content: center;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+ <div class="card">
+
+    <div class="left-text">
+      <p><strong>Happy Birthday to my lugai jaisi dost, my heart, my home🎂🤍</strong></p><br>
+
+      <p>
+        Some people enter our lives quietly and slowly become everything.<br>
+        That’s you. You’re not just my best friend—you’re the soul that<br>
+        understands me even when I don’t say a word 🫶.<br>
+        You are the pearl of my shell 🤍✨—so precious, so rare,<br>
+        so deeply protected inside me that nothing in this world can ever<br>
+        reach you with harm.
+      </p><br>
+
+      <p>
+        Among millions of people, you are the only one I trust without fear,<br>
+        love without conditions, and choose without hesitation 🧿💖.<br>
+        I never saw you as just a friend because that label could never hold<br>
+        the depth of what you mean to me.<br>
+        You are my little sister, my forever person, my safe place 🌸🥹.<br>
+        The one I want to protect, stand up for, and hold close—always.
+      </p><br>
+
+      <p>
+        You’ve been with me in moments when I was broken, confused,<br>
+        silent, or lost 🤍. You stayed when things were messy,<br>
+        when words failed me, when I wasn’t easy to deal with.<br>
+        You never judged, never walked away—you simply stayed.<br>
+        And that loyalty, that pure heart of yours,<br>
+        is something I’ll treasure forever 💫💞.
+      </p><br>
+
+      <p>
+        With you, I can be my real self. No pretending, no filters, no fear.<br>
+        You’ve seen my chaos and still loved me. You’ve felt my pain and<br>
+        still chose me. You bring light into my darkest days and calm into<br>
+        my loudest storms 🌈🫶. Life feels softer, warmer, and so much more<br>
+        meaningful because you exist in it.
+      </p>
+    </div>
+
+    <div class="right-text">
+      <p>
+        On your birthday, I don’t just wish you happiness—I wish you,<br>
+        peace in your heart, strength in your soul,<br>
+        and love that never makes you doubt your worth ✨🌷.<br>
+        I pray that every tear you’ve ever cried<br>
+        turns into a reason to smile, and every dream you carry<br>
+        finds its way into reality 💕🥹.
+      </p><br>
+
+      <p>
+        No matter where life takes us, how much we grow,<br>
+        or how far we go—remember this:<br>
+        you are never alone.<br>
+        I am always here. Protecting you.<br>
+        Supporting you. Loving you 🤞🤍.<br>
+        Today, tomorrow, and for all the days that come after.
+      </p><br>
+
+      <p><strong>Happy Birthday, my pearl, my forever 🧿🎂💖</strong></p>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-stack">
+      <button class="btn">Next</button>
+      <button class="btn secondary">Memories</button>
+    </div>
+
+  <!-- BUTTONS (FIXED) -->
+  <div class="button-stack">
+    <button class="btn" onclick="openImage()">Next</button>
+    <button class="btn secondary" onclick="openVideo()">Memories</button>
+  </div>
+
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="modal" id="imageModal">
+  <span class="close-btn" onclick="closeModal()">×</span>
+  <img src="card1.png" alt="Next Card">
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal" id="videoModal">
+  <span class="close-btn" onclick="closeModal()">×</span>
+  <video id="memoryVideo" src="card_vdo1.mp4" controls></video>
+</div>
+
+<script>
+function openImage() {
+  document.getElementById("imageModal").style.display = "flex";
+}
+
+function openVideo() {
+  const video = document.getElementById("memoryVideo");
+  document.getElementById("videoModal").style.display = "flex";
+  video.currentTime = 0;
+  video.play();
+}
+
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+  document.getElementById("videoModal").style.display = "none";
+
+  const video = document.getElementById("memoryVideo");
+  video.pause();
+}
+</script>
+
+</body>
+</html>
